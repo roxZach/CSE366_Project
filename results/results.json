@@ -1,0 +1,2206 @@
+{
+ "config": {
+  "benign_cap": 250000,
+  "big_attack_cap": 30000,
+  "split": [
+   0.6,
+   0.2,
+   0.2
+  ],
+  "fitness_train": 50000,
+  "fitness_val": 25000,
+  "lambda_size": 0.02,
+  "meta_budget": 1200,
+  "meta_seeds": [
+   0,
+   1,
+   2
+  ],
+  "ga": {
+   "pop_size": 30,
+   "p_crossover": 0.8,
+   "elitism": 2
+  },
+  "sa": {
+   "T0": 0.02
+  },
+  "hc": {
+   "max_no_improve": 60
+  },
+  "q_state_features": 5,
+  "q_bins": 6,
+  "q_ga_budget": 600,
+  "mlp_hidden": [
+   128,
+   64
+  ],
+  "mlp_epochs": 40,
+  "mlp_lr": 0.001,
+  "mlp_l2": 1e-05,
+  "mlp_batch": 512,
+  "mlp_patience": 5,
+  "ae_hidden": [
+   48,
+   16,
+   48
+  ],
+  "ae_epochs": 30,
+  "ae_quantile": 0.95,
+  "q_episodes": 3000,
+  "q_episode_len": 200,
+  "q_alpha": 0.1,
+  "q_gamma": 0.0,
+  "q_fn_penalty": 5.0,
+  "q_fp_penalty": 1.0,
+  "fold_meta_budget": 600
+ },
+ "eda": {
+  "rows_clean": 2199002,
+  "family_counts": {
+   "BENIGN": 1862525,
+   "DoS": 193730,
+   "DDoS": 128014,
+   "PortScan": 1956,
+   "BruteForce": 9150,
+   "WebAttack": 2143,
+   "Bot": 1437,
+   "Rare": 47
+  },
+  "label_counts": {
+   "Benign": 1862525,
+   "DoS Hulk": 172846,
+   "DDoS": 128014,
+   "DoS GoldenEye": 10282,
+   "FTP-Patator": 5931,
+   "DoS slowloris": 5374,
+   "DoS Slowhttptest": 5228,
+   "SSH-Patator": 3219,
+   "PortScan": 1956,
+   "Web Attack \ufffd Brute Force": 1470,
+   "Bot": 1437,
+   "Web Attack \ufffd XSS": 652,
+   "Infiltration": 36,
+   "Web Attack \ufffd Sql Injection": 21,
+   "Heartbleed": 11
+  },
+  "family_by_day": {
+   "BENIGN": {
+    "Monday": 458748,
+    "Tuesday": 366366,
+    "Wednesday": 361845,
+    "Thursday": 321567,
+    "Friday": 353999
+   },
+   "DoS": {
+    "Monday": 0,
+    "Tuesday": 0,
+    "Wednesday": 193730,
+    "Thursday": 0,
+    "Friday": 0
+   },
+   "DDoS": {
+    "Monday": 0,
+    "Tuesday": 0,
+    "Wednesday": 0,
+    "Thursday": 0,
+    "Friday": 128014
+   },
+   "PortScan": {
+    "Monday": 0,
+    "Tuesday": 0,
+    "Wednesday": 0,
+    "Thursday": 0,
+    "Friday": 1956
+   },
+   "BruteForce": {
+    "Monday": 0,
+    "Tuesday": 9150,
+    "Wednesday": 0,
+    "Thursday": 0,
+    "Friday": 0
+   },
+   "WebAttack": {
+    "Monday": 0,
+    "Tuesday": 0,
+    "Wednesday": 0,
+    "Thursday": 2143,
+    "Friday": 0
+   },
+   "Bot": {
+    "Monday": 0,
+    "Tuesday": 0,
+    "Wednesday": 0,
+    "Thursday": 0,
+    "Friday": 1437
+   },
+   "Rare": {
+    "Monday": 0,
+    "Tuesday": 0,
+    "Wednesday": 11,
+    "Thursday": 36,
+    "Friday": 0
+   }
+  }
+ },
+ "pool": {
+  "rows": 324733,
+  "features_used": 68,
+  "dropped_constant": [
+   "Bwd PSH Flags",
+   "Bwd URG Flags",
+   "Fwd Avg Bytes/Bulk",
+   "Fwd Avg Packets/Bulk",
+   "Fwd Avg Bulk Rate",
+   "Bwd Avg Bytes/Bulk",
+   "Bwd Avg Packets/Bulk",
+   "Bwd Avg Bulk Rate"
+  ],
+  "family_counts": {
+   "BENIGN": 250000,
+   "DoS": 30000,
+   "DDoS": 30000,
+   "PortScan": 1956,
+   "BruteForce": 9150,
+   "WebAttack": 2143,
+   "Bot": 1437,
+   "Rare": 47
+  },
+  "split_sizes": {
+   "train": 194840,
+   "val": 64946,
+   "test": 64947
+  }
+ },
+ "E1a_nb_grid": [
+  {
+   "model": "Gaussian",
+   "bins": null,
+   "alpha": null,
+   "val_macro_f1": 0.35370936626354765
+  },
+  {
+   "model": "Categorical",
+   "bins": 5,
+   "alpha": 0.001,
+   "val_macro_f1": 0.5925949591505099
+  },
+  {
+   "model": "Categorical",
+   "bins": 5,
+   "alpha": 0.01,
+   "val_macro_f1": 0.5889238265104846
+  },
+  {
+   "model": "Categorical",
+   "bins": 5,
+   "alpha": 0.1,
+   "val_macro_f1": 0.5843478052898988
+  },
+  {
+   "model": "Categorical",
+   "bins": 5,
+   "alpha": 1.0,
+   "val_macro_f1": 0.5546954993777705
+  },
+  {
+   "model": "Categorical",
+   "bins": 10,
+   "alpha": 0.001,
+   "val_macro_f1": 0.6251437184112013
+  },
+  {
+   "model": "Categorical",
+   "bins": 10,
+   "alpha": 0.01,
+   "val_macro_f1": 0.6187255025369582
+  },
+  {
+   "model": "Categorical",
+   "bins": 10,
+   "alpha": 0.1,
+   "val_macro_f1": 0.611795107363086
+  },
+  {
+   "model": "Categorical",
+   "bins": 10,
+   "alpha": 1.0,
+   "val_macro_f1": 0.6024503137157284
+  },
+  {
+   "model": "Categorical",
+   "bins": 20,
+   "alpha": 0.001,
+   "val_macro_f1": 0.660685346954311
+  },
+  {
+   "model": "Categorical",
+   "bins": 20,
+   "alpha": 0.01,
+   "val_macro_f1": 0.6299806842343469
+  },
+  {
+   "model": "Categorical",
+   "bins": 20,
+   "alpha": 0.1,
+   "val_macro_f1": 0.6143453305161485
+  },
+  {
+   "model": "Categorical",
+   "bins": 20,
+   "alpha": 1.0,
+   "val_macro_f1": 0.5973698124836502
+  },
+  {
+   "model": "Categorical",
+   "bins": 40,
+   "alpha": 0.001,
+   "val_macro_f1": 0.7083601147557127
+  },
+  {
+   "model": "Categorical",
+   "bins": 40,
+   "alpha": 0.01,
+   "val_macro_f1": 0.6522154832082186
+  },
+  {
+   "model": "Categorical",
+   "bins": 40,
+   "alpha": 0.1,
+   "val_macro_f1": 0.6256342051420206
+  },
+  {
+   "model": "Categorical",
+   "bins": 40,
+   "alpha": 1.0,
+   "val_macro_f1": 0.6029023189881373
+  }
+ ],
+ "nb_choice": {
+  "bins": 40,
+  "alpha": 0.001
+ },
+ "E2": {
+  "fitness_all_features": 0.7211013600192745,
+  "runs": {
+   "GA": [
+    {
+     "seed": 0,
+     "best_fitness": 0.9210926004571471,
+     "n_features": 23,
+     "time_s": 3.360344886779785,
+     "unique_evals": 947,
+     "evals_to_99pct": 834,
+     "features": [
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Mean",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Bwd Packets/s",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "Subflow Fwd Packets",
+      "Init Fwd Win Bytes",
+      "Init Bwd Win Bytes",
+      "Fwd Seg Size Min",
+      "Idle Min"
+     ]
+    },
+    {
+     "seed": 1,
+     "best_fitness": 0.9118091139420569,
+     "n_features": 20,
+     "time_s": 3.51753568649292,
+     "unique_evals": 965,
+     "evals_to_99pct": 724,
+     "features": [
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow IAT Mean",
+      "Flow IAT Min",
+      "Fwd IAT Min",
+      "Bwd IAT Max",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Packet Length Min",
+      "FIN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "Down/Up Ratio",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Init Fwd Win Bytes",
+      "Init Bwd Win Bytes",
+      "Fwd Act Data Packets",
+      "Fwd Seg Size Min",
+      "Active Std"
+     ]
+    },
+    {
+     "seed": 2,
+     "best_fitness": 0.9293602563660422,
+     "n_features": 20,
+     "time_s": 3.3214821815490723,
+     "unique_evals": 939,
+     "evals_to_99pct": 829,
+     "features": [
+      "Fwd Packet Length Std",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Min",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Fwd PSH Flags",
+      "Fwd URG Flags",
+      "Fwd Header Length",
+      "Bwd Packets/s",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Avg Packet Size",
+      "Avg Bwd Segment Size",
+      "Init Fwd Win Bytes",
+      "Init Bwd Win Bytes",
+      "Active Std",
+      "Idle Std"
+     ]
+    }
+   ],
+   "SA": [
+    {
+     "seed": 0,
+     "best_fitness": 0.9320356817510062,
+     "n_features": 16,
+     "time_s": 3.102224588394165,
+     "unique_evals": 948,
+     "evals_to_99pct": 569,
+     "features": [
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Min",
+      "Flow IAT Mean",
+      "Flow IAT Min",
+      "Fwd IAT Min",
+      "Bwd IAT Max",
+      "Bwd Packets/s",
+      "SYN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Avg Packet Size",
+      "Init Fwd Win Bytes",
+      "Init Bwd Win Bytes"
+     ]
+    },
+    {
+     "seed": 1,
+     "best_fitness": 0.9322143400358603,
+     "n_features": 19,
+     "time_s": 3.4328107833862305,
+     "unique_evals": 1000,
+     "evals_to_99pct": 497,
+     "features": [
+      "Bwd Packets Length Total",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Std",
+      "Flow IAT Mean",
+      "Flow IAT Min",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Fwd Header Length",
+      "Bwd Packets/s",
+      "Packet Length Min",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Subflow Fwd Packets",
+      "Init Fwd Win Bytes",
+      "Init Bwd Win Bytes",
+      "Idle Std"
+     ]
+    },
+    {
+     "seed": 2,
+     "best_fitness": 0.9311903418205555,
+     "n_features": 17,
+     "time_s": 3.074044704437256,
+     "unique_evals": 949,
+     "evals_to_99pct": 366,
+     "features": [
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Std",
+      "Flow IAT Min",
+      "Fwd IAT Mean",
+      "Fwd IAT Min",
+      "Bwd IAT Max",
+      "Fwd Header Length",
+      "Bwd Packets/s",
+      "FIN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Down/Up Ratio",
+      "Avg Fwd Segment Size",
+      "Init Fwd Win Bytes",
+      "Init Bwd Win Bytes",
+      "Idle Mean"
+     ]
+    }
+   ],
+   "Hill Climbing": [
+    {
+     "seed": 0,
+     "best_fitness": 0.9327077478721987,
+     "n_features": 19,
+     "time_s": 3.3286046981811523,
+     "unique_evals": 1015,
+     "evals_to_99pct": 265,
+     "features": [
+      "Bwd Packets Length Total",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Std",
+      "Flow IAT Min",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Mean",
+      "Fwd Header Length",
+      "Bwd Packets/s",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Down/Up Ratio",
+      "Init Fwd Win Bytes",
+      "Init Bwd Win Bytes",
+      "Active Min",
+      "Idle Std"
+     ]
+    },
+    {
+     "seed": 1,
+     "best_fitness": 0.9262282341674501,
+     "n_features": 16,
+     "time_s": 3.144240617752075,
+     "unique_evals": 1009,
+     "evals_to_99pct": 196,
+     "features": [
+      "Bwd Packets Length Total",
+      "Fwd Packet Length Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Std",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd Packets/s",
+      "Packet Length Mean",
+      "SYN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Init Fwd Win Bytes",
+      "Init Bwd Win Bytes",
+      "Active Std"
+     ]
+    },
+    {
+     "seed": 2,
+     "best_fitness": 0.9312678217395489,
+     "n_features": 18,
+     "time_s": 3.355701446533203,
+     "unique_evals": 1043,
+     "evals_to_99pct": 330,
+     "features": [
+      "Bwd Packets Length Total",
+      "Fwd Packet Length Std",
+      "Flow IAT Mean",
+      "Flow IAT Min",
+      "Fwd IAT Min",
+      "Bwd IAT Max",
+      "Fwd PSH Flags",
+      "Fwd Header Length",
+      "Bwd Packets/s",
+      "FIN Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "Subflow Fwd Packets",
+      "Init Fwd Win Bytes",
+      "Init Bwd Win Bytes",
+      "Active Std",
+      "Active Min"
+     ]
+    }
+   ]
+  },
+  "mean_best_fitness": {
+   "GA": 0.920753990255082,
+   "SA": 0.9318134545358073,
+   "Hill Climbing": 0.9300679345930659
+  },
+  "winner": "SA",
+  "selected_features": [
+   "Bwd Packets Length Total",
+   "Fwd Packet Length Std",
+   "Bwd Packet Length Std",
+   "Flow IAT Mean",
+   "Flow IAT Min",
+   "Fwd IAT Min",
+   "Bwd IAT Total",
+   "Fwd Header Length",
+   "Bwd Packets/s",
+   "Packet Length Min",
+   "FIN Flag Count",
+   "SYN Flag Count",
+   "PSH Flag Count",
+   "ACK Flag Count",
+   "URG Flag Count",
+   "Subflow Fwd Packets",
+   "Init Fwd Win Bytes",
+   "Init Bwd Win Bytes",
+   "Idle Std"
+  ],
+  "ga_pop_sensitivity": {
+   "15": {
+    "mean": 0.9304316239832632,
+    "runs": [
+     0.9328370503121566,
+     0.9299786948303579,
+     0.928479126807275
+    ],
+    "generations": 80
+   },
+   "30": {
+    "mean": 0.920753990255082,
+    "runs": [
+     0.9210926004571471,
+     0.9118091139420569,
+     0.9293602563660422
+    ],
+    "generations": 40
+   },
+   "60": {
+    "mean": 0.9053421934637864,
+    "runs": [
+     0.9012648648127612,
+     0.9077656498942058,
+     0.9069960656843922
+    ],
+    "generations": 20
+   }
+  },
+  "q_state_features": [
+   "Total Fwd Packets",
+   "Flow Bytes/s",
+   "Fwd IAT Mean",
+   "Bwd Header Length",
+   "Packet Length Mean"
+  ],
+  "q_state_fitness_f1": 0.9346571622539035
+ },
+ "E1": {
+  "models": {},
+  "multiclass": {
+   "Gaussian Naive Bayes (all features)": {
+    "accuracy": 0.37039432152370394,
+    "macro_f1": 0.3543735655357708,
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.9967581998474447,
+      "recall": 0.20908,
+      "f1": 0.34565533659568837,
+      "support": 50000
+     },
+     "DoS": {
+      "precision": 0.662057747051647,
+      "recall": 0.814,
+      "f1": 0.7302085669432608,
+      "support": 6000
+     },
+     "DDoS": {
+      "precision": 0.8833063209076175,
+      "recall": 0.9991666666666666,
+      "f1": 0.9376710721826856,
+      "support": 6000
+     },
+     "PortScan": {
+      "precision": 0.08654848800834203,
+      "recall": 0.6368286445012787,
+      "f1": 0.15238678090575278,
+      "support": 391
+     },
+     "BruteForce": {
+      "precision": 0.31845769368082827,
+      "recall": 0.9748633879781421,
+      "f1": 0.480086114101184,
+      "support": 1830
+     },
+     "WebAttack": {
+      "precision": 0.08686115376178986,
+      "recall": 0.9252336448598131,
+      "f1": 0.15881291357529578,
+      "support": 428
+     },
+     "Bot": {
+      "precision": 0.013966480446927373,
+      "recall": 0.9895833333333334,
+      "f1": 0.02754421571469991,
+      "support": 288
+     },
+     "Rare": {
+      "precision": 0.0013136768354984675,
+      "recall": 0.9,
+      "f1": 0.0026235242675994755,
+      "support": 10
+     }
+    },
+    "confusion": [
+     [
+      10454,
+      2485,
+      791,
+      2450,
+      3217,
+      3740,
+      20118,
+      6745
+     ],
+     [
+      29,
+      4884,
+      1,
+      171,
+      554,
+      263,
+      1,
+      97
+     ],
+     [
+      0,
+      0,
+      5995,
+      4,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      3,
+      7,
+      0,
+      249,
+      15,
+      117,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      1,
+      1784,
+      43,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      32,
+      396,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      285,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      9
+     ]
+    ],
+    "binary": {
+     "accuracy": 0.3905800113939058,
+     "precision": 0.2738390348702694,
+     "recall": 0.9977252960460293,
+     "f1": 0.42973229980116995,
+     "fpr": 0.79092,
+     "tp": 14913,
+     "tn": 10454,
+     "fp": 39546,
+     "fn": 34,
+     "auc": 0.7583567692513548
+    },
+    "train_time_s": 0.32081174850463867,
+    "infer_s_per_100k": 0.3271176912056733,
+    "n_features": 68
+   },
+   "Naive Bayes (all features)": {
+    "accuracy": 0.9442776417694427,
+    "macro_f1": 0.723812048727633,
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.9885554372115365,
+      "recall": 0.9467,
+      "f1": 0.9671750967992399,
+      "support": 50000
+     },
+     "DoS": {
+      "precision": 0.995159728944821,
+      "recall": 0.8566666666666667,
+      "f1": 0.9207344379758173,
+      "support": 6000
+     },
+     "DDoS": {
+      "precision": 0.9899223525524533,
+      "recall": 0.9986666666666667,
+      "f1": 0.9942752841616195,
+      "support": 6000
+     },
+     "PortScan": {
+      "precision": 0.21501128668171557,
+      "recall": 0.9744245524296675,
+      "f1": 0.35228848821081826,
+      "support": 391
+     },
+     "BruteForce": {
+      "precision": 1.0,
+      "recall": 0.9688524590163935,
+      "f1": 0.984179850124896,
+      "support": 1830
+     },
+     "WebAttack": {
+      "precision": 0.2448499117127722,
+      "recall": 0.9719626168224299,
+      "f1": 0.3911612599905971,
+      "support": 428
+     },
+     "Bot": {
+      "precision": 0.48788927335640137,
+      "recall": 0.9791666666666666,
+      "f1": 0.6512702078521939,
+      "support": 288
+     },
+     "Rare": {
+      "precision": 0.375,
+      "recall": 0.9,
+      "f1": 0.5294117647058825,
+      "support": 10
+     }
+    },
+    "confusion": [
+     [
+      47335,
+      22,
+      56,
+      1065,
+      0,
+      1211,
+      296,
+      15
+     ],
+     [
+      496,
+      5140,
+      5,
+      318,
+      0,
+      41,
+      0,
+      0
+     ],
+     [
+      8,
+      0,
+      5992,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      6,
+      3,
+      0,
+      381,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      23,
+      0,
+      0,
+      4,
+      1773,
+      30,
+      0,
+      0
+     ],
+     [
+      8,
+      0,
+      0,
+      4,
+      0,
+      416,
+      0,
+      0
+     ],
+     [
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      282,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9
+     ]
+    ],
+    "binary": {
+     "accuracy": 0.9505288927895053,
+     "precision": 0.8438232536333802,
+     "recall": 0.9633371245065899,
+     "f1": 0.8996282527881041,
+     "fpr": 0.0533,
+     "tp": 14399,
+     "tn": 47335,
+     "fp": 2665,
+     "fn": 548,
+     "auc": 0.9905542637318525
+    },
+    "train_time_s": 2.216750383377075,
+    "infer_s_per_100k": 0.41420377847942663,
+    "n_features": 68
+   },
+   "Naive Bayes (selected features)": {
+    "accuracy": 0.9834634394198346,
+    "macro_f1": 0.8546244276908082,
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.9861351131239696,
+      "recall": 0.9929,
+      "f1": 0.989505994439074,
+      "support": 50000
+     },
+     "DoS": {
+      "precision": 0.99472631387525,
+      "recall": 0.9116666666666666,
+      "f1": 0.9513870771371423,
+      "support": 6000
+     },
+     "DDoS": {
+      "precision": 0.9928748964374482,
+      "recall": 0.9986666666666667,
+      "f1": 0.9957623597839634,
+      "support": 6000
+     },
+     "PortScan": {
+      "precision": 0.893719806763285,
+      "recall": 0.9462915601023018,
+      "f1": 0.9192546583850931,
+      "support": 391
+     },
+     "BruteForce": {
+      "precision": 0.9988642816581488,
+      "recall": 0.9612021857923497,
+      "f1": 0.9796714007240322,
+      "support": 1830
+     },
+     "WebAttack": {
+      "precision": 0.66,
+      "recall": 0.9252336448598131,
+      "f1": 0.7704280155642023,
+      "support": 428
+     },
+     "Bot": {
+      "precision": 0.8428571428571429,
+      "recall": 0.8194444444444444,
+      "f1": 0.8309859154929577,
+      "support": 288
+     },
+     "Rare": {
+      "precision": 0.3333333333333333,
+      "recall": 0.5,
+      "f1": 0.4,
+      "support": 10
+     }
+    },
+    "confusion": [
+     [
+      49645,
+      16,
+      43,
+      38,
+      2,
+      202,
+      44,
+      10
+     ],
+     [
+      527,
+      5470,
+      0,
+      2,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      8,
+      0,
+      5992,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      8,
+      12,
+      0,
+      370,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      67,
+      0,
+      0,
+      4,
+      1759,
+      0,
+      0,
+      0
+     ],
+     [
+      31,
+      1,
+      0,
+      0,
+      0,
+      396,
+      0,
+      0
+     ],
+     [
+      52,
+      0,
+      0,
+      0,
+      0,
+      0,
+      236,
+      0
+     ],
+     [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+     ]
+    ],
+    "binary": {
+     "accuracy": 0.9837867799898379,
+     "precision": 0.9756915913448371,
+     "recall": 0.953301665886131,
+     "f1": 0.9643666880985414,
+     "fpr": 0.0071,
+     "tp": 14249,
+     "tn": 49645,
+     "fp": 355,
+     "fn": 698,
+     "auc": 0.997779175754332
+    },
+    "train_time_s": 0.5355627536773682,
+    "infer_s_per_100k": 0.10071787244682893,
+    "n_features": 19
+   },
+   "MLP (all features)": {
+    "accuracy": 0.9871279658798713,
+    "macro_f1": 0.8882221434583504,
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.9974520232148996,
+      "recall": 0.9865,
+      "f1": 0.9919457823450744,
+      "support": 50000
+     },
+     "DoS": {
+      "precision": 0.9819685690653432,
+      "recall": 0.9893333333333333,
+      "f1": 0.9856371938563718,
+      "support": 6000
+     },
+     "DDoS": {
+      "precision": 0.9985007496251874,
+      "recall": 0.999,
+      "f1": 0.9987503124218946,
+      "support": 6000
+     },
+     "PortScan": {
+      "precision": 0.8767123287671232,
+      "recall": 0.9820971867007673,
+      "f1": 0.9264173703256936,
+      "support": 391
+     },
+     "BruteForce": {
+      "precision": 0.9873068432671082,
+      "recall": 0.9775956284153006,
+      "f1": 0.9824272377814389,
+      "support": 1830
+     },
+     "WebAttack": {
+      "precision": 0.9684466019417476,
+      "recall": 0.9322429906542056,
+      "f1": 0.9500000000000001,
+      "support": 428
+     },
+     "Bot": {
+      "precision": 0.3564102564102564,
+      "recall": 0.9652777777777778,
+      "f1": 0.5205992509363296,
+      "support": 288
+     },
+     "Rare": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.7499999999999999,
+      "support": 10
+     }
+    },
+    "confusion": [
+     [
+      49325,
+      104,
+      9,
+      29,
+      21,
+      11,
+      501,
+      0
+     ],
+     [
+      36,
+      5936,
+      0,
+      25,
+      2,
+      1,
+      0,
+      0
+     ],
+     [
+      5,
+      1,
+      5994,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      3,
+      2,
+      0,
+      384,
+      0,
+      1,
+      1,
+      0
+     ],
+     [
+      41,
+      0,
+      0,
+      0,
+      1789,
+      0,
+      0,
+      0
+     ],
+     [
+      27,
+      2,
+      0,
+      0,
+      0,
+      399,
+      0,
+      0
+     ],
+     [
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      278,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+     ]
+    ],
+    "binary": {
+     "accuracy": 0.9876668668298767,
+     "precision": 0.9564403717088281,
+     "recall": 0.9915702147588145,
+     "f1": 0.9736885326676084,
+     "fpr": 0.0135,
+     "tp": 14821,
+     "tn": 49325,
+     "fp": 675,
+     "fn": 126,
+     "auc": 0.9995582243928548
+    },
+    "train_time_s": 6.47751259803772,
+    "infer_s_per_100k": 0.08685408188167643,
+    "n_features": 68
+   },
+   "MLP (selected features)": {
+    "accuracy": 0.9903305772399033,
+    "macro_f1": 0.897566205498534,
+    "per_class": {
+     "BENIGN": {
+      "precision": 0.9973417645045008,
+      "recall": 0.9905,
+      "f1": 0.9939091082412675,
+      "support": 50000
+     },
+     "DoS": {
+      "precision": 0.9684757881052973,
+      "recall": 0.9933333333333333,
+      "f1": 0.9807470791508968,
+      "support": 6000
+     },
+     "DDoS": {
+      "precision": 0.998167582875229,
+      "recall": 0.9986666666666667,
+      "f1": 0.9984170624010663,
+      "support": 6000
+     },
+     "PortScan": {
+      "precision": 0.9545454545454546,
+      "recall": 0.9667519181585678,
+      "f1": 0.9606099110546379,
+      "support": 391
+     },
+     "BruteForce": {
+      "precision": 0.9889196675900277,
+      "recall": 0.9754098360655737,
+      "f1": 0.9821182943603851,
+      "support": 1830
+     },
+     "WebAttack": {
+      "precision": 0.9056179775280899,
+      "recall": 0.9415887850467289,
+      "f1": 0.9232531500572738,
+      "support": 428
+     },
+     "Bot": {
+      "precision": 0.5663157894736842,
+      "recall": 0.9340277777777778,
+      "f1": 0.7051114023591089,
+      "support": 288
+     },
+     "Rare": {
+      "precision": 0.5833333333333334,
+      "recall": 0.7,
+      "f1": 0.6363636363636365,
+      "support": 10
+     }
+    },
+    "confusion": [
+     [
+      49525,
+      185,
+      8,
+      15,
+      20,
+      36,
+      206,
+      5
+     ],
+     [
+      31,
+      5960,
+      3,
+      3,
+      0,
+      3,
+      0,
+      0
+     ],
+     [
+      7,
+      1,
+      5992,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      5,
+      6,
+      0,
+      378,
+      0,
+      2,
+      0,
+      0
+     ],
+     [
+      44,
+      1,
+      0,
+      0,
+      1785,
+      0,
+      0,
+      0
+     ],
+     [
+      24,
+      1,
+      0,
+      0,
+      0,
+      403,
+      0,
+      0
+     ],
+     [
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      269,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      7
+     ]
+    ],
+    "binary": {
+     "accuracy": 0.9906539178099065,
+     "precision": 0.9689339437540876,
+     "recall": 0.9911687964139961,
+     "f1": 0.9799252571352979,
+     "fpr": 0.0095,
+     "tp": 14815,
+     "tn": 49525,
+     "fp": 475,
+     "fn": 132,
+     "auc": 0.9995854572823978
+    },
+    "train_time_s": 7.70689058303833,
+    "infer_s_per_100k": 0.07548434928135062,
+    "n_features": 19
+   }
+  },
+  "autoencoder": {
+   "binary": {
+    "accuracy": 0.8919888524489199,
+    "precision": 0.8033965728274174,
+    "recall": 0.7026159095470663,
+    "f1": 0.7496341768085942,
+    "fpr": 0.0514,
+    "tp": 10502,
+    "tn": 47430,
+    "fp": 2570,
+    "fn": 4445,
+    "auc": 0.9461828199638723
+   },
+   "threshold": 0.08786268532276154,
+   "train_time_s": 6.665735244750977,
+   "infer_s_per_100k": 0.06726284174819498,
+   "epochs_run": 23,
+   "recall_per_family": {
+    "DoS": 0.8008333333333333,
+    "DDoS": 0.8508333333333333,
+    "PortScan": 0.6879795396419437,
+    "BruteForce": 0.16612021857923498,
+    "WebAttack": 0.007009345794392523,
+    "Bot": 0.024305555555555556,
+    "Rare": 0.9
+   },
+   "operating_points": [
+    {
+     "benign_quantile": 0.9,
+     "threshold": 0.05399712175130844,
+     "recall": 0.8329430654980933,
+     "fpr": 0.09976,
+     "precision": 0.7139580227090263,
+     "f1": 0.7688744789254285
+    },
+    {
+     "benign_quantile": 0.95,
+     "threshold": 0.08786268532276154,
+     "recall": 0.7026159095470663,
+     "fpr": 0.0514,
+     "precision": 0.8033965728274174,
+     "f1": 0.7496341768085942
+    },
+    {
+     "benign_quantile": 0.98,
+     "threshold": 0.14071938395500183,
+     "recall": 0.6286880310430186,
+     "fpr": 0.02086,
+     "precision": 0.900095785440613,
+     "f1": 0.7403001536219325
+    },
+    {
+     "benign_quantile": 0.99,
+     "threshold": 0.18043261766433716,
+     "recall": 0.4966213955977788,
+     "fpr": 0.01038,
+     "precision": 0.9346512213548225,
+     "f1": 0.6486085019004761
+    },
+    {
+     "benign_quantile": 0.995,
+     "threshold": 0.2333427369594574,
+     "recall": 0.3356526393256172,
+     "fpr": 0.00522,
+     "precision": 0.9505494505494505,
+     "f1": 0.4961186650185414
+    }
+   ]
+  },
+  "q_agent": {
+   "binary": {
+    "accuracy": 0.9691440713196915,
+    "precision": 0.8987123405828353,
+    "recall": 0.9759148993108985,
+    "f1": 0.9357239078837641,
+    "fpr": 0.03288,
+    "tp": 14587,
+    "tn": 48356,
+    "fp": 1644,
+    "fn": 360,
+    "auc": 0.9928023590018064
+   },
+   "train_time_s": 1.2103867530822754,
+   "infer_s_per_100k": 0.00028376608872697403,
+   "n_states": 7776,
+   "states_visited": 1030,
+   "test_unseen_state_fraction": 0.0008314471800083145,
+   "recall_per_family": {
+    "DoS": 0.9738333333333333,
+    "DDoS": 0.9988333333333334,
+    "PortScan": 0.9718670076726342,
+    "BruteForce": 0.9612021857923497,
+    "WebAttack": 0.897196261682243,
+    "Bot": 0.7916666666666666,
+    "Rare": 0.0
+   },
+   "final_avg_reward": 0.8503000000000001
+  },
+  "hybrid": {
+   "binary": {
+    "accuracy": 0.9488352040894884,
+    "precision": 0.8222801375180215,
+    "recall": 0.9921054392185723,
+    "f1": 0.8992450198599193,
+    "fpr": 0.0641,
+    "tp": 14829,
+    "tn": 46795,
+    "fp": 3205,
+    "fn": 118
+   },
+   "recall_per_family": {
+    "DoS": 0.9943333333333333,
+    "DDoS": 0.9995,
+    "PortScan": 0.9948849104859335,
+    "BruteForce": 0.9775956284153006,
+    "WebAttack": 0.9369158878504673,
+    "Bot": 0.9652777777777778,
+    "Rare": 0.9
+   }
+  },
+  "mlp_recall_per_family": {
+   "DoS": 0.994,
+   "DDoS": 0.9991666666666666,
+   "PortScan": 0.9923273657289002,
+   "BruteForce": 0.9775956284153006,
+   "WebAttack": 0.9369158878504673,
+   "Bot": 0.9652777777777778,
+   "Rare": 0.6
+  },
+  "majority_baseline": {
+   "accuracy": 0.7698585000076986,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "tp": 0,
+   "tn": 50000,
+   "fp": 0,
+   "fn": 14947,
+   "accuracy_multiclass": 0.7698585000076986
+  },
+  "mlp_epochs_run": 13,
+  "mlp_history": {
+   "train_loss": [
+    0.10037174075841904,
+    0.07151499390602112,
+    0.05119147151708603,
+    0.04583524912595749,
+    0.04328392073512077,
+    0.043544087558984756,
+    0.04067976027727127,
+    0.0393119752407074,
+    0.03802219778299332,
+    0.039203941822052,
+    0.03716304153203964,
+    0.035709381103515625,
+    0.03610457852482796
+   ],
+   "val_loss": [
+    0.12275495380163193,
+    0.09419091045856476,
+    0.08503123372793198,
+    0.08291953057050705,
+    0.08220238238573074,
+    0.07941199839115143,
+    0.07782740145921707,
+    0.07618577033281326,
+    0.07892212271690369,
+    0.07778896391391754,
+    0.08052180707454681,
+    0.07699717581272125,
+    0.0785469338297844
+   ],
+   "epoch_time": [
+    0.41695475578308105,
+    0.4412953853607178,
+    0.5235719680786133,
+    0.4729037284851074,
+    0.4119269847869873,
+    0.4151344299316406,
+    0.45970749855041504,
+    0.4088747501373291,
+    0.4112851619720459,
+    0.42127203941345215,
+    0.4312560558319092,
+    0.42398571968078613,
+    0.4511129856109619
+   ]
+  }
+ },
+ "E5": {
+  "fn_penalty": [
+   {
+    "accuracy": 0.9730703496697307,
+    "precision": 0.9226335340079416,
+    "recall": 0.9638054459088781,
+    "f1": 0.9427701973102974,
+    "fpr": 0.02416,
+    "tp": 14406,
+    "tn": 48792,
+    "fp": 1208,
+    "fn": 541,
+    "penalty": 1
+   },
+   {
+    "accuracy": 0.9730703496697307,
+    "precision": 0.9224171040839841,
+    "recall": 0.964073058138757,
+    "f1": 0.9427851745232098,
+    "fpr": 0.02424,
+    "tp": 14410,
+    "tn": 48788,
+    "fp": 1212,
+    "fn": 537,
+    "penalty": 2
+   },
+   {
+    "accuracy": 0.9704682279397047,
+    "precision": 0.9043008750698194,
+    "recall": 0.9748444503913829,
+    "f1": 0.9382485511912428,
+    "fpr": 0.03084,
+    "tp": 14571,
+    "tn": 48458,
+    "fp": 1542,
+    "fn": 376,
+    "penalty": 5
+   },
+   {
+    "accuracy": 0.9351779142993518,
+    "precision": 0.7856648752194966,
+    "recall": 0.9878236435405098,
+    "f1": 0.8752222880853585,
+    "fpr": 0.08056,
+    "tp": 14765,
+    "tn": 45972,
+    "fp": 4028,
+    "fn": 182,
+    "penalty": 10
+   },
+   {
+    "accuracy": 0.8723882550387239,
+    "precision": 0.6448679458730366,
+    "recall": 0.9915702147588145,
+    "f1": 0.7814922225151596,
+    "fpr": 0.16324,
+    "tp": 14821,
+    "tn": 41838,
+    "fp": 8162,
+    "fn": 126,
+    "penalty": 20
+   }
+  ],
+  "gamma": [
+   {
+    "accuracy": 0.9704682279397047,
+    "precision": 0.9043008750698194,
+    "recall": 0.9748444503913829,
+    "f1": 0.9382485511912428,
+    "fpr": 0.03084,
+    "tp": 14571,
+    "tn": 48458,
+    "fp": 1542,
+    "fn": 376,
+    "gamma": 0.0,
+    "policy_agreement_with_gamma0": 0.9796116504854369
+   },
+   {
+    "accuracy": 0.9704220364297043,
+    "precision": 0.9041826982747921,
+    "recall": 0.9747775473339132,
+    "f1": 0.9381539551205692,
+    "fpr": 0.03088,
+    "tp": 14570,
+    "tn": 48456,
+    "fp": 1544,
+    "fn": 377,
+    "gamma": 0.5,
+    "policy_agreement_with_gamma0": 0.9786407766990292
+   },
+   {
+    "accuracy": 0.966295594869663,
+    "precision": 0.8898667644542232,
+    "recall": 0.974108516759216,
+    "f1": 0.9300840014053467,
+    "fpr": 0.03604,
+    "tp": 14560,
+    "tn": 48198,
+    "fp": 1802,
+    "fn": 387,
+    "gamma": 0.9,
+    "policy_agreement_with_gamma0": 0.7932038834951456
+   }
+  ],
+  "unseen": [
+   {
+    "accuracy": 0.9691440713196915,
+    "precision": 0.8987123405828353,
+    "recall": 0.9759148993108985,
+    "f1": 0.9357239078837641,
+    "fpr": 0.03288,
+    "tp": 14587,
+    "tn": 48356,
+    "fp": 1644,
+    "fn": 360,
+    "unseen_action": "ALERT"
+   },
+   {
+    "accuracy": 0.9697907524596979,
+    "precision": 0.9013414106447425,
+    "recall": 0.9755134809660801,
+    "f1": 0.936961830098959,
+    "fpr": 0.03192,
+    "tp": 14581,
+    "tn": 48404,
+    "fp": 1596,
+    "fn": 366,
+    "unseen_action": "ALLOW"
+   }
+  ]
+ },
+ "E3": {
+  "DoS": {
+   "Naive Bayes": {
+    "recall_unseen": 0.11836666666666666,
+    "fpr": 0.00978
+   },
+   "MLP": {
+    "recall_unseen": 0.3722,
+    "fpr": 0.00366
+   },
+   "Autoencoder": {
+    "recall_unseen": 0.8334666666666667,
+    "fpr": 0.05116
+   },
+   "Q-learning agent": {
+    "recall_unseen": 0.06433333333333334,
+    "fpr": 0.02296
+   },
+   "Hybrid (MLP + AE)": {
+    "recall_unseen": 0.8424333333333334,
+    "fpr": 0.05388
+   },
+   "seen_reference": {
+    "Naive Bayes": 0.9116666666666666,
+    "MLP": 0.9893333333333333
+   },
+   "seen_reference_binary": {
+    "Naive Bayes": 0.9121666666666667,
+    "MLP": 0.994,
+    "Autoencoder": 0.8008333333333333,
+    "Q-learning agent": 0.9738333333333333
+   },
+   "n_unseen": 30000
+  },
+  "DDoS": {
+   "Naive Bayes": {
+    "recall_unseen": 0.18573333333333333,
+    "fpr": 0.00528
+   },
+   "MLP": {
+    "recall_unseen": 0.44733333333333336,
+    "fpr": 0.00558
+   },
+   "Autoencoder": {
+    "recall_unseen": 0.9387666666666666,
+    "fpr": 0.05016
+   },
+   "Q-learning agent": {
+    "recall_unseen": 0.16323333333333334,
+    "fpr": 0.0519
+   },
+   "Hybrid (MLP + AE)": {
+    "recall_unseen": 0.9389333333333333,
+    "fpr": 0.05406
+   },
+   "seen_reference": {
+    "Naive Bayes": 0.9986666666666667,
+    "MLP": 0.999
+   },
+   "seen_reference_binary": {
+    "Naive Bayes": 0.9986666666666667,
+    "MLP": 0.9991666666666666,
+    "Autoencoder": 0.8508333333333333,
+    "Q-learning agent": 0.9988333333333334
+   },
+   "n_unseen": 30000
+  },
+  "PortScan": {
+   "Naive Bayes": {
+    "recall_unseen": 0.1390593047034765,
+    "fpr": 0.01474
+   },
+   "MLP": {
+    "recall_unseen": 0.1032719836400818,
+    "fpr": 0.01134
+   },
+   "Autoencoder": {
+    "recall_unseen": 0.9396728016359919,
+    "fpr": 0.0505
+   },
+   "Q-learning agent": {
+    "recall_unseen": 0.4667689161554192,
+    "fpr": 0.03328
+   },
+   "Hybrid (MLP + AE)": {
+    "recall_unseen": 0.976482617586912,
+    "fpr": 0.05982
+   },
+   "seen_reference": {
+    "Naive Bayes": 0.9462915601023018,
+    "MLP": 0.9820971867007673
+   },
+   "seen_reference_binary": {
+    "Naive Bayes": 0.979539641943734,
+    "MLP": 0.9923273657289002,
+    "Autoencoder": 0.6879795396419437,
+    "Q-learning agent": 0.9718670076726342
+   },
+   "n_unseen": 1956
+  },
+  "BruteForce": {
+   "Naive Bayes": {
+    "recall_unseen": 0.0018579234972677596,
+    "fpr": 0.01166
+   },
+   "MLP": {
+    "recall_unseen": 0.0001092896174863388,
+    "fpr": 0.00922
+   },
+   "Autoencoder": {
+    "recall_unseen": 0.007431693989071038,
+    "fpr": 0.05052
+   },
+   "Q-learning agent": {
+    "recall_unseen": 0.0024043715846994535,
+    "fpr": 0.04756
+   },
+   "Hybrid (MLP + AE)": {
+    "recall_unseen": 0.0075409836065573775,
+    "fpr": 0.0584
+   },
+   "seen_reference": {
+    "Naive Bayes": 0.9612021857923497,
+    "MLP": 0.9775956284153006
+   },
+   "seen_reference_binary": {
+    "Naive Bayes": 0.9633879781420766,
+    "MLP": 0.9775956284153006,
+    "Autoencoder": 0.16612021857923498,
+    "Q-learning agent": 0.9612021857923497
+   },
+   "n_unseen": 9150
+  },
+  "WebAttack": {
+   "Naive Bayes": {
+    "recall_unseen": 0.8390107326178254,
+    "fpr": 0.00566
+   },
+   "MLP": {
+    "recall_unseen": 0.8525431637890807,
+    "fpr": 0.00568
+   },
+   "Autoencoder": {
+    "recall_unseen": 0.0,
+    "fpr": 0.05146
+   },
+   "Q-learning agent": {
+    "recall_unseen": 0.013532431171255249,
+    "fpr": 0.02636
+   },
+   "Hybrid (MLP + AE)": {
+    "recall_unseen": 0.8525431637890807,
+    "fpr": 0.05606
+   },
+   "seen_reference": {
+    "Naive Bayes": 0.9252336448598131,
+    "MLP": 0.9322429906542056
+   },
+   "seen_reference_binary": {
+    "Naive Bayes": 0.927570093457944,
+    "MLP": 0.9369158878504673,
+    "Autoencoder": 0.007009345794392523,
+    "Q-learning agent": 0.897196261682243
+   },
+   "n_unseen": 2143
+  },
+  "Bot": {
+   "Naive Bayes": {
+    "recall_unseen": 0.0,
+    "fpr": 0.00428
+   },
+   "MLP": {
+    "recall_unseen": 0.0,
+    "fpr": 0.0028
+   },
+   "Autoencoder": {
+    "recall_unseen": 0.021572720946416143,
+    "fpr": 0.05078
+   },
+   "Q-learning agent": {
+    "recall_unseen": 0.4244954766875435,
+    "fpr": 0.0564
+   },
+   "Hybrid (MLP + AE)": {
+    "recall_unseen": 0.021572720946416143,
+    "fpr": 0.05282
+   },
+   "seen_reference": {
+    "Naive Bayes": 0.8194444444444444,
+    "MLP": 0.9652777777777778
+   },
+   "seen_reference_binary": {
+    "Naive Bayes": 0.8194444444444444,
+    "MLP": 0.9652777777777778,
+    "Autoencoder": 0.024305555555555556,
+    "Q-learning agent": 0.7916666666666666
+   },
+   "n_unseen": 1437
+  }
+ },
+ "E4": {
+  "train_counts": {
+   "BENIGN": 250000,
+   "DoS": 30000,
+   "DDoS": 0,
+   "PortScan": 0,
+   "BruteForce": 9150,
+   "WebAttack": 0,
+   "Bot": 0,
+   "Rare": 11
+  },
+  "test_counts": {
+   "BENIGN": 150000,
+   "DoS": 0,
+   "DDoS": 30000,
+   "PortScan": 1956,
+   "BruteForce": 0,
+   "WebAttack": 2143,
+   "Bot": 1437,
+   "Rare": 36
+  },
+  "models": {
+   "Naive Bayes": {
+    "same_period": {
+     "accuracy": 0.9927030017983124,
+     "precision": 0.9919012214551248,
+     "recall": 0.9539070480081716,
+     "f1": 0.972533194480604,
+     "fpr": 0.00122,
+     "tp": 7471,
+     "tn": 49939,
+     "fp": 61,
+     "fn": 361,
+     "auc": 0.9991640551583248
+    },
+    "later_days": {
+     "accuracy": 0.8364570086004354,
+     "precision": 0.9752502274795268,
+     "recall": 0.1506521983582593,
+     "f1": 0.2609881413300217,
+     "fpr": 0.0009066666666666666,
+     "tp": 5359,
+     "tn": 149864,
+     "fp": 136,
+     "fn": 30213,
+     "auc": 0.9346980027362345,
+     "recall_per_family": {
+      "DDoS": 0.1767,
+      "PortScan": 0.029141104294478526,
+      "WebAttack": 0.0004666355576294914,
+      "Bot": 0.0,
+      "Rare": 0.0
+     }
+    }
+   },
+   "MLP": {
+    "same_period": {
+     "accuracy": 0.9963860838290219,
+     "precision": 0.986719448346316,
+     "recall": 0.9865934627170582,
+     "f1": 0.9866564515099279,
+     "fpr": 0.00208,
+     "tp": 7727,
+     "tn": 49896,
+     "fp": 104,
+     "fn": 105,
+     "auc": 0.9997494713993871
+    },
+    "later_days": {
+     "accuracy": 0.8565031362490031,
+     "precision": 0.9621705426356589,
+     "recall": 0.26169459125154615,
+     "f1": 0.41147479390898845,
+     "fpr": 0.00244,
+     "tp": 9309,
+     "tn": 149634,
+     "fp": 366,
+     "fn": 26263,
+     "auc": 0.9190228684545898,
+     "recall_per_family": {
+      "DDoS": 0.3031,
+      "PortScan": 0.10480572597137014,
+      "WebAttack": 0.005132991133924405,
+      "Bot": 0.0,
+      "Rare": 0.0
+     }
+    }
+   },
+   "Autoencoder": {
+    "same_period": {
+     "accuracy": 0.9063148429934984,
+     "precision": 0.6588157894736842,
+     "recall": 0.6393003064351379,
+     "f1": 0.6489113530326595,
+     "fpr": 0.05186,
+     "tp": 5007,
+     "tn": 47407,
+     "fp": 2593,
+     "fn": 2825,
+     "auc": 0.9541902119509704
+    },
+    "later_days": {
+     "accuracy": 0.8997801392451448,
+     "precision": 0.6837092514827482,
+     "recall": 0.8879455751714832,
+     "f1": 0.7725571725571726,
+     "fpr": 0.09741333333333334,
+     "tp": 31586,
+     "tn": 135388,
+     "fp": 14612,
+     "fn": 3986,
+     "auc": 0.9201060708797182,
+     "recall_per_family": {
+      "DDoS": 0.9855,
+      "PortScan": 0.9442740286298569,
+      "WebAttack": 0.04526364909006066,
+      "Bot": 0.031315240083507306,
+      "Rare": 0.8888888888888888
+     }
+    }
+   },
+   "Q-learning agent": {
+    "same_period": {
+     "accuracy": 0.9697053534375433,
+     "precision": 0.8336259877085163,
+     "recall": 0.9698672114402451,
+     "f1": 0.896600566572238,
+     "fpr": 0.03032,
+     "tp": 7596,
+     "tn": 48484,
+     "fp": 1516,
+     "fn": 236,
+     "auc": 0.9948199016853932
+    },
+    "later_days": {
+     "accuracy": 0.8512544996012329,
+     "precision": 0.66847067777261,
+     "recall": 0.44445069155515576,
+     "f1": 0.5339141887442379,
+     "fpr": 0.05227333333333333,
+     "tp": 15810,
+     "tn": 142159,
+     "fp": 7841,
+     "fn": 19762,
+     "auc": 0.8714709426890064,
+     "recall_per_family": {
+      "DDoS": 0.4942666666666667,
+      "PortScan": 0.19478527607361965,
+      "WebAttack": 0.013999066728884742,
+      "Bot": 0.3924843423799583,
+      "Rare": 0.19444444444444445
+     }
+    }
+   },
+   "Hybrid (MLP + AE)": {
+    "same_period": {
+     "accuracy": 0.9521372250657075,
+     "precision": 0.743040890765982,
+     "recall": 0.9883810010214504,
+     "f1": 0.8483287671232876,
+     "fpr": 0.05354,
+     "tp": 7741,
+     "tn": 47323,
+     "fp": 2677,
+     "fn": 91
+    },
+    "later_days": {
+     "accuracy": 0.8987724441187248,
+     "precision": 0.6805014945915142,
+     "recall": 0.8895760710671314,
+     "f1": 0.7711183945999293,
+     "fpr": 0.09904666666666667,
+     "tp": 31644,
+     "tn": 135143,
+     "fp": 14857,
+     "fn": 3928,
+     "recall_per_family": {
+      "DDoS": 0.9855,
+      "PortScan": 0.9713701431492843,
+      "WebAttack": 0.04759682687820812,
+      "Bot": 0.031315240083507306,
+      "Rare": 0.8888888888888888
+     }
+    }
+   }
+  }
+ },
+ "E1r": {
+  "Naive Bayes": {
+   "precision": {
+    "mean": 0.9763124653185897,
+    "std": 0.00482637977875247
+   },
+   "recall": {
+    "mean": 0.9588278584331305,
+    "std": 0.002432770333014185
+   },
+   "f1": {
+    "mean": 0.9674862363428203,
+    "std": 0.0031050079233601786
+   },
+   "fpr": {
+    "mean": 0.006960000000000001,
+    "std": 0.0014509031669963368
+   },
+   "accuracy": {
+    "mean": 0.9851663664218517,
+    "std": 0.0014403918807097968
+   }
+  },
+  "MLP": {
+   "precision": {
+    "mean": 0.970737965978126,
+    "std": 0.009916815318550092
+   },
+   "recall": {
+    "mean": 0.9894828393657591,
+    "std": 0.0011941024428887626
+   },
+   "f1": {
+    "mean": 0.9799891143242039,
+    "std": 0.004521211149105935
+   },
+   "fpr": {
+    "mean": 0.008952,
+    "std": 0.003138753892868952
+   },
+   "accuracy": {
+    "mean": 0.9906877915839069,
+    "std": 0.002159502357414445
+   }
+  },
+  "Autoencoder": {
+   "precision": {
+    "mean": 0.8085950226189323,
+    "std": 0.007236408278430791
+   },
+   "recall": {
+    "mean": 0.7238643205994513,
+    "std": 0.028738880980046136
+   },
+   "f1": {
+    "mean": 0.7636993186213304,
+    "std": 0.018981195007537786
+   },
+   "fpr": {
+    "mean": 0.05115599999999999,
+    "std": 0.0009182940705460329
+   },
+   "accuracy": {
+    "mean": 0.8970668391149706,
+    "std": 0.006819541303938471
+   }
+  },
+  "Q-learning agent": {
+   "precision": {
+    "mean": 0.8971414013603928,
+    "std": 0.007219617987919776
+   },
+   "recall": {
+    "mean": 0.9774670502441962,
+    "std": 0.0037488165766866284
+   },
+   "f1": {
+    "mean": 0.9355574221973569,
+    "std": 0.0034325148703751827
+   },
+   "fpr": {
+    "mean": 0.033527999999999995,
+    "std": 0.002718752655171118
+   },
+   "accuracy": {
+    "mean": 0.9690024173556899,
+    "std": 0.0017836117881717475
+   }
+  },
+  "Hybrid (MLP + AE)": {
+   "precision": {
+    "mean": 0.8339513939944944,
+    "std": 0.00886984414710024
+   },
+   "recall": {
+    "mean": 0.9900715862714927,
+    "std": 0.0012376884811504288
+   },
+   "f1": {
+    "mean": 0.9052987533844897,
+    "std": 0.004752085766332525
+   },
+   "fpr": {
+    "mean": 0.05897600000000001,
+    "std": 0.00386362317003095
+   },
+   "accuracy": {
+    "mean": 0.9523118850755232,
+    "std": 0.00270528583619063
+   }
+  }
+ },
+ "E1r_macro_f1": {
+  "Naive Bayes": {
+   "mean": 0.8584918596556681,
+   "std": 0.031128442295967305
+  },
+  "MLP": {
+   "mean": 0.8943663903191176,
+   "std": 0.011738100048019015
+  }
+ },
+ "E1r_n_runs": 5,
+ "total_runtime_s": 387.9069244861603
+}
